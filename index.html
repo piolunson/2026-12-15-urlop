@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Urlop — wymiar i długie weekendy</title>
+  <meta name="description" content="Wymiar urlopu wypoczynkowego według Kodeksu pracy, dni na żądanie i plan długich weekendów. Liczy w przeglądarce, bez konta.">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#e7f0ec">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101614">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b6b58'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#wynik">Przejdź do wyniku</a>
+  <main>
+    <header class="hero">
+      <p class="eyebrow">Kodeks pracy · tylko w tej przeglądarce</p>
+      <h1>Urlop</h1>
+      <p class="lede">Policz dni urlopu wypoczynkowego i zobacz, które święta wydłużysz jednym albo dwoma dniami wolnego.</p>
+    </header>
+
+    <div class="layout">
+      <form id="form" class="panel" autocomplete="off">
+        <h2>Twoja pula</h2>
+
+        <div class="fields">
+          <div class="field">
+            <label for="etat">Wymiar etatu</label>
+            <select id="etat" name="etat">
+              <option value="1/1">1/1 — pełny etat</option>
+              <option value="4/5">4/5</option>
+              <option value="7/8">7/8</option>
+              <option value="3/4">3/4</option>
+              <option value="1/2">1/2</option>
+              <option value="3/8">3/8</option>
+              <option value="1/4">1/4</option>
+              <option value="inny">Inny ułamek</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="miesiace-roku">Miesiące pracy w tym roku</label>
+            <select id="miesiace-roku" name="miesiace-roku">
+              <option value="12">12 — pełny wymiar</option>
+              <option value="11">11 — proporcjonalnie</option>
+              <option value="10">10 — proporcjonalnie</option>
+              <option value="9">9 — proporcjonalnie</option>
+              <option value="8">8 — proporcjonalnie</option>
+              <option value="7">7 — proporcjonalnie</option>
+              <option value="6">6 — proporcjonalnie</option>
+              <option value="5">5 — proporcjonalnie</option>
+              <option value="4">4 — proporcjonalnie</option>
+              <option value="3">3 — proporcjonalnie</option>
+              <option value="2">2 — proporcjonalnie</option>
+              <option value="1">1 — proporcjonalnie</option>
+            </select>
+          </div>
+
+          <div class="field span-2" id="etat-custom" hidden>
+            <fieldset>
+              <legend>Inny wymiar etatu</legend>
+              <div class="split">
+                <div class="field">
+                  <label for="licznik">Licznik</label>
+                  <input id="licznik" name="licznik" type="number" inputmode="numeric" min="1" max="40" value="1">
+                </div>
+                <div class="field">
+                  <label for="mianownik">Mianownik</label>
+                  <input id="mianownik" name="mianownik" type="number" inputmode="numeric" min="1" max="40" value="1">
+                </div>
+              </div>
+              <p class="hint">Np. 20/40 to pół etatu. Powyżej pełnego etatu urlop się nie zwiększa.</p>
+            </fieldset>
+          </div>
+
+          <div class="field">
+            <label for="lata">Lata zatrudnienia</label>
+            <input id="lata" name="lata" type="number" inputmode="numeric" min="0" max="50" value="0">
+          </div>
+          <div class="field">
+            <label for="miesiace">Miesiące zatrudnienia</label>
+            <input id="miesiace" name="miesiace" type="number" inputmode="numeric" min="0" max="11" value="0">
+          </div>
+
+          <div class="field span-2">
+            <label class="check">
+              <input id="dolicz" name="dolicz" type="checkbox">
+              <span>Dolicz okres nauki (nie pokrywa się z wpisaną pracą)</span>
+            </label>
+          </div>
+
+          <div class="field span-2">
+            <label for="edukacja">Najwyższa ukończona szkoła</label>
+            <select id="edukacja" name="edukacja">
+              <option value="0">Wybierz szkołę</option>
+              <option value="3">Zasadnicza zawodowa — maks. 3 lata</option>
+              <option value="4">Średnia ogólnokształcąca — 4 lata</option>
+              <option value="5">Średnia zawodowa — maks. 5 lat</option>
+              <option value="6">Policealna — 6 lat</option>
+              <option value="8">Wyższa — 8 lat</option>
+            </select>
+            <p class="hint" id="edu-hint">Okresów nauki nie sumuje się. Jeśli nauka i praca się pokrywały, zostaw w stażu samą pracę albo samą naukę — to, co daje wyższy próg.</p>
+          </div>
+
+          <div class="field">
+            <label for="zalegly">Zaległy urlop (dni)</label>
+            <input id="zalegly" name="zalegly" type="number" inputmode="numeric" min="0" max="60" value="0" aria-describedby="zalegly-hint">
+            <p class="hint" id="zalegly-hint">Niewykorzystany urlop udziela się zwykle do 30 września następnego roku.</p>
+          </div>
+          <div class="field">
+            <label for="uzyte">Wykorzystane dni</label>
+            <input id="uzyte" name="uzyte" type="number" inputmode="numeric" min="0" max="80" value="0">
+          </div>
+          <div class="field span-2">
+            <label for="zadanie">W tym dni na żądanie</label>
+            <input id="zadanie" name="zadanie" type="number" inputmode="numeric" min="0" max="4" value="0" aria-describedby="zadanie-hint">
+            <p class="hint" id="zadanie-hint">Do 4 dni w roku, w środku puli — nie dodatkowo. Wpisz je też w wykorzystanych.</p>
+          </div>
+        </div>
+
+        <div id="bledy" class="errors" role="alert" hidden></div>
+
+        <div class="actions">
+          <button type="button" id="kopiuj">Kopiuj podsumowanie</button>
+          <button type="button" id="reset" class="ghost">Wyczyść</button>
+        </div>
+        <p id="zapis" class="hint" role="status"></p>
+      </form>
+
+      <section class="panel result" id="wynik" aria-live="polite">
+        <h2>Zostało</h2>
+        <p class="big"><span id="out-liczba">20</span> <span id="out-jednostka">dni zostało</span></p>
+        <dl class="stats">
+          <div><dt>Z tegorocznej puli</dt><dd id="out-wymiar">20 dni</dd></div>
+          <div><dt>Z zaległego</dt><dd id="out-zalegly">0 dni</dd></div>
+          <div><dt>Na żądanie</dt><dd id="out-zadanie">4 z 4</dd></div>
+          <div><dt>Zaliczony staż</dt><dd id="out-staz">0 lat</dd></div>
+        </dl>
+        <p id="out-wzór" class="formula"></p>
+        <p id="out-uwaga" class="warn" hidden></p>
+      </section>
+    </div>
+
+    <section class="panel" aria-labelledby="okazje-tytul">
+      <div class="section-head">
+        <h2 id="okazje-tytul">Długie weekendy</h2>
+        <div id="lata-swiat" class="years" role="group" aria-label="Rok świąt"></div>
+      </div>
+      <p class="hint">Święta ustawowe plus mosty z 1–4 dni urlopu. Zwykłe weekendy pomijam. Wigilia i Sylwester nie są dniami wolnymi.</p>
+      <div id="okazje" class="ideas"></div>
+      <p id="weekendowe" class="hint"></p>
+    </section>
+
+    <section class="panel" aria-labelledby="plan-tytul">
+      <h2 id="plan-tytul">Plan i zakres</h2>
+      <div class="range">
+        <div class="field">
+          <label for="zakres-od">Urlop od</label>
+          <input id="zakres-od" type="date">
+        </div>
+        <div class="field">
+          <label for="zakres-do">Urlop do</label>
+          <input id="zakres-do" type="date">
+        </div>
+      </div>
+      <p id="zakres-wynik" class="hint" role="status"></p>
+
+      <div class="cal-head">
+        <button type="button" id="cal-prev">Poprzedni miesiąc</button>
+        <h3 id="cal-title">grudzień 2026</h3>
+        <button type="button" id="cal-next">Następny miesiąc</button>
+      </div>
+      <div class="dow" aria-hidden="true">
+        <span>Pn</span><span>Wt</span><span>Śr</span><span>Cz</span><span>Pt</span><span>So</span><span>Nd</span>
+      </div>
+      <div id="kalendarz" class="cal" role="group" aria-labelledby="cal-title"></div>
+      <p id="plan-podsum" class="hint" role="status"></p>
+      <ul class="legend">
+        <li><span class="swatch plan"></span> zaplanowany urlop</li>
+        <li><span class="swatch holy"></span> święto ustawowe</li>
+        <li><span class="swatch today"></span> dziś</li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>Uproszczenie art. 154–155³ i 167² Kodeksu pracy. Nie liczy urlopu godzinowego, opiekuńczego, okolicznościowego ani bezpłatnego. Zaokrąglenie niepełnego dnia w górę, jeden raz. To nie jest porada kadrowa.</p>
+      <noscript><p>Włącz JavaScript. Aplikacja liczy lokalnie i nie wysyła danych.</p></noscript>
+    </footer>
+  </main>
+  <script src="script.js" defer></script>
+</body>
+</html>
